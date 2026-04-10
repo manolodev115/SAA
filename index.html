@@ -1,100 +1,250 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Mesas</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tangerine&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/easyqrcodejs@4.6.0/dist/easy.qrcode.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-            background-color: #f9f9f9;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+<title>Azotea Access</title>
 
-        h1 {
-            font-family: 'Tangerine', cursive;
-            font-size: 80px;
-            margin-bottom: 30px;
-            text-align: center;
-            color: #333;
-        }
+<style>
+  body {
+    margin: 0;
+    background: #0a0a0a;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+  }
 
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+  .ticket {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #0b0b0b;
+  }
 
-        .input-group {
-            margin: 20px 0;
-        }
+  /* TEXTURA */
+  .texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+    opacity: 0.08;
+    pointer-events: none;
+  }
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            color: #333;
-        }
+  /* BORDE GLOBAL */
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #ff5a1f;
+    animation: pulse 1.8s infinite alternate;
+    pointer-events: none;
+  }
 
-        input {
-            padding: 10px;
-            font-size: 14px;
-            width: 100%;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-family: Arial, sans-serif;
-        }
+  @keyframes pulse {
+    from { box-shadow: 0 0 10px #ff5a1f; }
+    to { box-shadow: 0 0 35px #ff5a1f, 0 0 70px rgba(255,90,31,0.5); }
+  }
 
-        input:focus {
-            outline: none;
-            border-color: #333;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-        }
+  .content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
 
-        hr {
-            margin: 40px 0;
-            border: none;
-            border-top: 1px solid #ddd;
-        }
+  /* MARCO INTERNO */
+  .inner-frame {
+    border: 1px solid #222;
+    padding: 14px;
+    position: relative;
+  }
 
-        h3 {
-            margin-bottom: 20px;
-            color: #333;
-        }
+  /* líneas decorativas */
+  .inner-frame::before,
+  .inner-frame::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 40px;
+    background: #ff5a1f;
+    opacity: 0.6;
+  }
 
-        #qrcode {
-            margin: 20px 0;
-            text-align: center;
-        }
+  .inner-frame::before {
+    top: 0;
+    left: 0;
+  }
 
-        #url {
-            word-break: break-all;
-            color: #666;
-            font-size: 12px;
-            margin-top: 10px;
-        }
-    </style>
+  .inner-frame::after {
+    bottom: 0;
+    right: 0;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: 6px;
+    color: #ff5a1f;
+    text-shadow: 0 0 15px #ff5a1f;
+    animation: textPulse 1.8s infinite alternate;
+  }
+
+  @keyframes textPulse {
+    from { text-shadow: 0 0 10px #ff5a1f; }
+    to { text-shadow: 0 0 30px #ff5a1f, 0 0 60px rgba(255,90,31,0.8); }
+  }
+
+  .subtitle {
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 3px;
+  }
+
+  .divider {
+    height: 1px;
+    background: repeating-linear-gradient(
+      to right,
+      #333,
+      #333 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+
+  .info {
+    font-size: 12px;
+    color: #bbb;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  /* micro textos visuales */
+  .micro {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #bbb;
+    letter-spacing: 2px;
+    opacity: 0.8;
+  }
+
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .tag {
+    font-size: 9px;
+    border: 1px solid #333;
+    padding: 2px 6px;
+    color: #ff7a00;
+  }
+
+  /* QR */
+  .qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 60px; /* más centrado visual */
+    position: relative;
+    z-index: 2;
+  }
+
+  .qr-box {
+    width: 260px;
+    height: 260px;
+    border: 3px dashed #ff5a1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff5a1f;
+    position: relative;
+    animation: pulse 1.8s infinite alternate;
+  }
+
+  /* esquinas tipo scanner */
+  .qr-box::before,
+  .qr-box::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #ff5a1f;
+  }
+
+  .qr-box::before {
+    top: -8px;
+    left: -8px;
+  }
+
+  .qr-box::after {
+    bottom: -8px;
+    right: -8px;
+  }
+
+  .access {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #aaa;
+  }
+
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Sistema Asistencia Azotea SAA</h1>
 
-        <div class="input-group">
-            <label for="input1">Entrada 1:</label>
-            <input type="text" id="input1" placeholder="Ingresa datos aquí...">
-        </div>
+<div class="ticket">
 
-        <div class="input-group">
-            <label for="input2">Entrada 2:</label>
-            <input type="text" id="input2" placeholder="Ingresa datos aquí...">
-        </div>
+  <div class="texture"></div>
+
+  <div class="content">
+    
+    <div class="inner-frame">
+      <div class="title">AZOTEA</div>
+      <div class="subtitle">UNDERGROUND ACCESS</div>
+      <br>
+      <div class="divider"></div>
+      <div class="info">
+        DATE: 28.03.26<br>
+        TIME: 23:59<br>
+        LOCATION: SECRET<br>
+        TYPE: GENERAL
+      </div>
+      <div class="divider"></div>
+      <br>
+      <!-- micro info visual -->
+      <div class="micro">
+        <span>PRIVATE EVENT</span>
+        <span>INVITE ONLY</span>
+      </div>
+
+      <div class="tags">
+        <div class="tag">HOUSE</div>
+        <div class="tag">TECHNO</div>
+        <div class="tag">ROOFTOP</div>
+        <div class="tag">NIGHT</div>
+      </div>
     </div>
+
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-box" id="qrcode"></div>
+    <div class="access">SCAN FOR ACCESS</div>
+  </div>
+
+</div>
+
 </body>
 </html>
